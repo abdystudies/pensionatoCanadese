@@ -1,0 +1,45 @@
+<html>
+    <h1 class="meteo-title">Che tempo fa oggi a...</h1>
+    <p class="meteo-subtitle">Inserisci CAP, città o coordinate e premi Invio o clicca Cerca</p>
+
+    <div class="meteo-search">
+    <input
+        id="position"
+        #posInput
+        type="text"
+        placeholder="es. 20121 o Milano o 45.46,9.19"
+        (keyup.enter)="searchMeteo(posInput.value)"
+    />
+    <button (click)="searchMeteo(posInput.value)">Cerca</button>
+    </div>
+
+    <!-- Risultato meteo -->
+    <div class="meteo-result" *ngIf="meteo">
+    <h4>
+        Meteo per:
+        {{ meteo.city_name }}
+        {{ meteo.state_code ? (', ' + meteo.state_code) : '' }}
+        , {{ meteo.country_code }}
+    </h4>
+    <h6>Orario locale: <strong>{{ meteo.ob_time || meteo.datetime }}</strong></h6>
+
+    <p>Temperatura: <strong>{{ meteo.temp }} °C</strong></p>
+    <p *ngIf="meteo.app_temp">Percepita: <strong>{{ meteo.app_temp }} °C</strong></p>
+    <p>Tempo: <strong>{{ meteo.weather?.description }}</strong></p>
+
+    <img
+        *ngIf="meteo.weather?.icon"
+        [src]="'https://www.weatherbit.io/static/img/icons/' + meteo.weather.icon + '.png'"
+        alt="icona meteo"
+    />
+
+    <div class="meteo-extra">
+        <p *ngIf="meteo.wind_spd">Vento: <strong>{{ meteo.wind_spd }} m/s</strong> ({{ meteo.wind_cdir }})</p>
+        <p *ngIf="meteo.rh">Umidità: <strong>{{ meteo.rh }}%</strong></p>
+        <p *ngIf="meteo.pres">Pressione: <strong>{{ meteo.pres }} hPa</strong></p>
+        <p *ngIf="meteo.vis">Visibilità: <strong>{{ meteo.vis }} km</strong></p>
+    </div>
+    </div>
+
+    <div class="meteo-error" *ngIf="error && !meteo">{{ error }}</div>
+</html>
