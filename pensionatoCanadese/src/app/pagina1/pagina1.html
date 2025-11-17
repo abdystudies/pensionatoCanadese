@@ -10,7 +10,14 @@
         placeholder="es. 20121 o Milano o 45.46,9.19"
         (keyup.enter)="searchMeteo(posInput.value)"
     />
-    <button (click)="searchMeteo(posInput.value)">Cerca</button>
+    <button (click)="searchMeteo(posInput.value)">
+        <span class="circle1"></span>
+        <span class="circle2"></span>
+        <span class="circle3"></span>
+        <span class="circle4"></span>
+        <span class="circle5"></span>
+        <span class="text">Cerca</span>
+    </button>
     </div>
 
     <!-- Risultato meteo -->
